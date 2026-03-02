@@ -1,0 +1,122 @@
+### GET all cards
+GET http://localhost:3001/api/cards
+Accept: application/json
+
+###
+
+### GET all situations
+GET http://localhost:3001/api/situation
+Accept: application/json
+
+###
+
+### PUT set-attiva (aggiorna campo attiva a 1)
+PUT http://localhost:3001/api/set-attiva
+Content-Type: application/json
+
+{
+  "carte": [
+    {"id": 1},
+    {"id": 2},
+    {"id": 3}
+  ]
+}
+
+###
+
+### PUT reset-attiva (aggiorna campo attiva a 0)
+PUT http://localhost:3001/api/reset-attiva
+Content-Type: application/json
+
+{
+  "carte": [
+    {"id": 1},
+    {"id": 2},
+    {"id": 3}
+  ]
+}
+
+###
+
+### POST salva partita (utente loggato richiesto - usa cookie/sessione)
+POST http://localhost:3001/api/salva-partita
+Content-Type: application/json
+Cookie: connect.sid=s%3ANBAFy21aqNiOnaTtJlBA9s8cqP9F_C7i.pwnCBrqcqVJS3HLwNcgw%2B8HDVXP81nNm29Gfq7R3k3k
+
+{
+  "esito": "vinta",
+  "carteIniziali": ["carta1", "carta2", "carta3"],
+  "carteRaccolte": 6
+}
+
+###
+
+### POST salva rounds per partita (utente loggato richiesto)
+POST http://localhost:3001/api/partite/23/rounds
+Content-Type: application/json
+Cookie: connect.sid=s%3ANBAFy21aqNiOnaTtJlBA9s8cqP9F_C7i.pwnCBrqcqVJS3HLwNcgw%2B8HDVXP81nNm29Gfq7R3k3k
+
+{
+  "rounds": [
+    {
+      "numero_round": 1,
+      "sid": 39,
+      "situazione_sfortunata": "Situazione negativa",
+      "vinta": 1
+    },
+    {
+      "numero_round": 2,
+      "sid": 40,
+      "situazione_sfortunata": "Altra situazione",
+      "vinta": 0
+    }, 
+    {
+      "numero_round": 3,
+      "sid": 41,
+      "situazione_sfortunata": "Situazione molto negativa",
+      "vinta": 1
+    },
+    {
+      "numero_round": 4,
+      "sid": 42,
+      "situazione_sfortunata": "Situazione ...",
+      "vinta": 0
+    },
+    {
+      "numero_round": 5,
+      "sid": 43,
+      "situazione_sfortunata": "Situazione ...",
+      "vinta": 1
+    }
+  ]
+}
+
+###
+
+### GET cronologia rounds (utente loggato richiesto)
+GET http://localhost:3001/api/cronologia
+Cookie: connect.sid=s%3ANBAFy21aqNiOnaTtJlBA9s8cqP9F_C7i.pwnCBrqcqVJS3HLwNcgw%2B8HDVXP81nNm29Gfq7R3k3k
+
+###
+
+### POST login
+POST http://localhost:3001/api/sessions
+Content-Type: application/json
+
+{
+  "username": "aldobaglio@gmail.com",
+  "password": "miapassword"
+}
+
+###
+
+### GET info utente loggato
+GET http://localhost:3001/api/sessions/current
+Cookie: connect.sid=s%3ANBAFy21aqNiOnaTtJlBA9s8cqP9F_C7i.pwnCBrqcqVJS3HLwNcgw%2B8HDVXP81nNm29Gfq7R3k3k
+
+###
+
+### DELETE logout utente
+DELETE http://localhost:3001/api/sessions/current
+Cookie: connect.sid=s%3ANBAFy21aqNiOnaTtJlBA9s8cqP9F_C7i.pwnCBrqcqVJS3HLwNcgw%2B8HDVXP81nNm29Gfq7R3k3k
+
